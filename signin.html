@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Senior Health & Finance</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Senior Health & Finance</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="signin.html">Sign In</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sign In Container -->
+    <div class="signin-container">
+        <div class="signin-content">
+            <h1>Welcome Back</h1>
+            <p>Sign in to your account to access exclusive content</p>
+            <form class="signin-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Remember me</label>
+                </div>
+                <button type="submit" class="signin-btn">Sign In</button>
+            </form>
+            <p class="signup-link">Don't have an account? <a href="#">Sign up here</a></p>
+            <p class="forgot-link"><a href="#">Forgot your password?</a></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Senior Health & Finance. All rights reserved.</p>
+            <ul class="footer-links">
+                <li><a href="terms.html">Terms & Conditions</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <style>
+        .signin-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 200px);
+            padding: 2rem;
+        }
+
+        .signin-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .signin-content h1 {
+            color: #1a6b4a;
+            font-size: 32px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .signin-content p {
+            color: #666;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 16px;
+        }
+
+        .signin-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #1a6b4a;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 16px;
+        }
+
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input[type="email"]:focus,
+        .form-group input[type="password"]:focus {
+            outline: none;
+            border-color: #1a6b4a;
+        }
+
+        .form-group.checkbox {
+            flex-direction: row;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group.checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .form-group.checkbox label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .signin-btn {
+            background-color: #1a6b4a;
+            color: white;
+            padding: 14px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+
+        .signin-btn:hover {
+            background-color: #0d4a2f;
+        }
+
+        .signup-link,
+        .forgot-link {
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .signup-link a,
+        .forgot-link a {
+            color: #1a6b4a;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .signup-link a:hover,
+        .forgot-link a:hover {
+            text-decoration: underline;
+            color: #0d4a2f;
+        }
+    </style>
+</body>
+</html>

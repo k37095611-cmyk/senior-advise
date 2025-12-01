@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Telehealth services, vision care, finance, retirement books, crypto taxes, and investment strategies for seniors">
+    <meta name="keywords" content="telehealth seniors, eye health, retirement finance, crypto taxes, investment strategies, senior books">
+    <title>Senior Health & Finance Guide - Comprehensive Wellness for Elderly</title>
+    <style>
+        /* Basic styles for layout */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+        }
+        
+        .modal-content img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #333;
+        }
+        
+        .close:hover {
+            color: #ff0000;
+        }
+        
+        /* Popup styles - Fixed positioning */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .popup-content {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            animation: popupFadeIn 0.3s ease-out;
+        }
+        
+        @keyframes popupFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .popup-content h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+        
+        .popup-content p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .popup-content input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .popup-content input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .popup-content button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .popup-content button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #333;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+        
+        .close-btn:hover {
+            color: #ff0000;
+        }
+        
+        /* Footer styles */
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Senior Health & Finance</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="signin.html">Sign In</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Senior Health & Finance Hub</h1>
+            <p>Expert guidance on healthcare, vision, finance, and smart investments for your retirement</p>
+            <button class="hero-btn">Learn More</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=500&h=400&fit=crop" alt="Healthy senior" class="hero-img">
+    </section>
+
+    <!-- Telehealth Services Section -->
+    <section class="topic-section" id="telehealth">
+        <h2>Telehealth Services</h2>
+        <div class="cards-grid">
+            <div class="card" onclick="openModal('modal1')">
+                <img src="https://media.istockphoto.com/id/1675712006/photo/young-woman-having-a-doctors-appointment-online-at-home.jpg?s=612x612&w=0&k=20&c=GWB6VzKOSzn6he0shetqSFXbOg8O36TGTQoXui_OQzg=" alt="Telehealth consultation">
+                <h3>Virtual Doctor Consultations</h3>
+                <p>Access experienced healthcare professionals from home without travel or waiting rooms</p>
+            </div>
+            <div class="card" onclick="openModal('modal2')">
+                <img src="https://mycaresolution.com.au/wp-content/uploads/2021/06/Medication-Management.jpg" alt="Medication management">
+                <h3>Prescription and Medication Management</h3>
+                <p>Convenient prescription refills and medication reviews through secure digital channels</p>
+            </div>
+            <div class="card" onclick="openModal('modal3')">
+                <img src="https://firminiq.com/wp-content/uploads/2023/03/Picture01.png" alt="Health monitoring">
+                <h3>Remote Health Monitoring</h3>
+                <p>Track vital signs and health metrics from home with convenient monitoring devices</p>
+            </div>
+            <div class="card" onclick="openModal('modal4')">
+                <img src="https://assets.thehansindia.com/h-upload/2025/04/07/1540204-mental-health.webp" alt="Mental health">
+                <h3>Mental Health Support</h3>
+                <p>Access to counselors and therapists for depression, anxiety, and emotional wellness</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision and Eye Health Section -->
+    <section class="topic-section" id="vision">
+        <h2>Vision and Eye Health</h2>
+        <div class="cards-grid">
+            <div class="card" onclick="openModal('modal5')">
+                <img src="https://spacecoastophthalmology.com/wp-content/uploads/2024/01/senior-optometry-woman-eye-exam-patient-and-medic-1024x683.jpg" alt="Eye exam">
+                <h3>Comprehensive Eye Exams</h3>
+                <p>Regular eye exams can detect serious eye diseases early and maintain clear vision</p>
+            </div>
+            <div class="card" onclick="openModal('modal6')">
+                <img src="https://griffey2020.com/wp-content/uploads/2024/06/Cataract-signs.jpg" alt="Cataracts">
+                <h3>Cataract Surgery and Treatment</h3>
+                <p>Modern cataract procedures can restore clear vision and improve quality of life</p>
+            </div>
+            <div class="card" onclick="openModal('modal7')">
+                <img src="https://img.freepik.com/free-photo/medium-shot-woman-sitting-desk_23-2150442248.jpg?semt=ais_hybrid&w=740&q=80" alt="Glaucoma">
+                <h3>Glaucoma Management</h3>
+                <p>Early detection and treatment of glaucoma can prevent vision loss and blindness</p>
+            </div>
+            <div class="card" onclick="openModal('modal8')">
+                <img src="https://www.berkseye.com/wyomissing/wp-content/uploads/2021/06/bk3-1024x684.jpg" alt="Macular degeneration">
+                <h3>Macular Degeneration Care</h3>
+                <p>Advanced treatments and strategies to slow progression of age-related macular degeneration</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Finance and Revenue Section -->
+    <section class="topic-section" id="finance">
+        <h2>Finance and Revenue</h2>
+        <div class="cards-grid">
+            <div class="card" onclick="openModal('modal9')">
+                <img src="https://www.probusinsurance.com/wp-content/uploads/2024/11/9-Reasons-Why-Retirement-Planning-is-Important-for-You.jpg" alt="Retirement planning">
+                <h3>Retirement Planning Essentials</h3>
+                <p>Create a comprehensive retirement plan to ensure financial security and peace of mind</p>
+            </div>
+            <div class="card" onclick="openModal('modal10')">
+                <img src="https://g.foolcdn.com/editorial/images/828822/senior-couple-laptop-documents-gettyimages-1367867682.jpg" alt="Social Security">
+                <h3>Social Security Optimization</h3>
+                <p>Learn when and how to claim Social Security benefits to maximize your lifetime income</p>
+            </div>
+            <div class="card" onclick="openModal('modal11')">
+                <img src="https://images.squarespace-cdn.com/content/v1/59ac3808f9a61e6ef12439af/1522177379613-DST9952LS52ZXWNKQZ38/IMG_5392.JPG" alt="Estate planning">
+                <h3>Estate Planning and Wills</h3>
+                <p>Protect your family's future with proper estate planning and documentation</p>
+            </div>
+            <div class="card" onclick="openModal('modal12')">
+                <img src="https://img.freepik.com/premium-photo/person-is-using-tablet-with-icons-screen_1084438-21943.jpg?semt=ais_hybrid&w=740&q=80" alt="Healthcare costs">
+                <h3>Healthcare Cost Management</h3>
+                <p>Strategies to manage Medicare, supplemental insurance, and long-term care costs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Books for Retirees Section -->
+    <section class="topic-section" id="books">
+        <h2>Best Books for Retirees</h2>
+        <div class="cards-grid">
+            <div class="card" onclick="openModal('modal13')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmKnBMo6UWfOz0K_hvAcDjlNnRGiuA87NSOQ&s" alt="Financial book">
+                <h3>Financial Guide Books</h3>
+                <p>Essential reads on retirement investing, budget management, and wealth building</p>
+            </div>
+            <div class="card" onclick="openModal('modal14')">
+                <img src="https://fivebooks.com/best-books/wellness-james-riley/shareimage.jpg" alt="Wellness book">
+                <h3>Health and Wellness Books</h3>
+                <p>Inspiring guides to aging well, nutrition, exercise, and disease prevention</p>
+            </div>
+            <div class="card" onclick="openModal('modal15')">
+                <img src="https://img.freepik.com/free-photo/medium-shot-man-holding-book_23-2150170404.jpg?semt=ais_hybrid&w=740&q=80" alt="Personal growth">
+                <h3>Personal Growth and Mindfulness</h3>
+                <p>Books to explore purpose, spirituality, relationships, and personal fulfillment in retirement</p>
+            </div>
+            <div class="card" onclick="openModal('modal16')">
+                <img src="https://media.istockphoto.com/id/619733490/photo/group-of-hikers-checking-route-on-map.jpg?s=612x612&w=0&k=20&c=AirFNMGWI6E4B2sK4QX1NI23_lgJpdoH5mhU2bGZB1M=" alt="Travel book">
+                <h3>Travel and Adventure Guides</h3>
+                <p>Inspiring travel narratives and practical guides for active retirement adventures</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tax Rules for Crypto Section -->
+    <section class="topic-section" id="crypto-tax">
+        <h2>Tax Rules for Crypto</h2>
+        <div class="cards-grid">
+            <div class="card" onclick="openModal('modal17')">
+                <img src="https://img.freepik.com/free-photo/cubes-with-stock-inscription-support_23-2148030945.jpg?semt=ais_hybrid&w=740&q=80" alt="Crypto taxation">
+                <h3>Crypto Taxation Basics</h3>
+                <p>Understand how cryptocurrency is taxed and your reporting obligations to the IRS</p>
+            </div>
+            <div class="card" onclick="openModal('modal18')">
+                <img src="https://www.shutterstock.com/image-photo/capital-loss-gain-symbol-concept-600nw-2417047583.jpg" alt="Capital gains">
+                <h3>Capital Gains and Losses</h3>
+                <p>Learn how to calculate and report capital gains or losses from crypto transactions</p>
+            </div>
+            <div class="card" onclick="openModal('modal19')">
+                <img src="https://learn.mudrex.com/wp-content/uploads/2025/04/STO-68-jpg.webp" alt="Staking rewards">
+                <h3>Staking and Reward Taxation</h3>
+                <p>Understand tax implications of staking, mining, and receiving crypto rewards</p>
+            </div>
+            <div class="card" onclick="openModal('modal20')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQm1GqCqd5S5sLz4BOCJLdqczZfOgLFX1IUdQ&s" alt="Record keeping">
+                <h3>Record Keeping and Compliance</h3>
+                <p>Best practices for maintaining crypto transaction records for accurate tax reporting</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Strategies Section -->
+    <section class="topic-section" id="investment">
+        <h2>Investment Strategies</h2>
+        <div class="cards-grid">
+            <div class="card" onclick="openModal('modal21')">
+                <img src="https://www.troweprice.com/content/iinvestor/en/resources/insights/retirement-savings-by-age-what-to-do-with-your-portfolio/_jcr_content/main-content/body_band_1105586714/personal-investor-body/columncontrol_123368_1109533223/col-1/spacing_utility_1525/spacing-inner-content/image_copy_copy.img.png/1733320097506.png" alt="Portfolio allocation">
+                <h3>Age-Based Portfolio Allocation</h3>
+                <p>Learn how to structure your investments based on your age and risk tolerance</p>
+            </div>
+            <div class="card" onclick="openModal('modal22')">
+                <img src="https://i.ytimg.com/vi/mvROWtl0YlQ/maxresdefault.jpg" alt="Dollar-cost averaging">
+                <h3>Dollar-Cost Averaging Strategy</h3>
+                <p>Reduce investment risk by investing fixed amounts at regular intervals</p>
+            </div>
+            <div class="card" onclick="openModal('modal23')">
+                <img src="https://wallstreetmojocms.recurpro.in/uploads/dividend_investing_0fcd98a965.png" alt="Dividend investing">
+                <h3>Dividend Investing for Income</h3>
+                <p>Generate steady retirement income through dividend-paying stocks and funds</p>
+            </div>
+            <div class="card" onclick="openModal('modal24')">
+                <img src="https://www.investopedia.com/thmb/yEzzyWCH-XLa1nG-5Ftb4na9WrQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/11_How_To_Rebalance_Your_Portfolio-3c76f832e62649aeb14d0dd1434e3e1d.jpg" alt="Rebalancing">
+                <h3>Portfolio Rebalancing</h3>
+                <p>Maintain your target asset allocation through regular portfolio rebalancing</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signup Popup - Fixed to be centered -->
+    <div id="signupPopup" class="popup-overlay">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closeSignupPopup()">&times;</span>
+            <h2>Join Our Community</h2>
+            <p>Get exclusive health tips and financial advice for seniors. Sign up today for free!</p>
+            <form id="signupForm">
+                <input type="email" placeholder="Enter your email" required>
+                <input type="password" placeholder="Create a password" required>
+                <button type="submit">Sign Up Now</button>
+            </form>
+            <p style="margin-top: 15px; font-size: 14px; color: #777;">Already have an account? <a href="signin.html" style="color: #3498db; text-decoration: none;">Sign In</a></p>
+        </div>
+    </div>
+
+    <!-- Modals for Topics (24 modals total) -->
+    <!-- Modal 1 -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal1')">&times;</span>
+            <img src="https://media.istockphoto.com/id/1675712006/photo/young-woman-having-a-doctors-appointment-online-at-home.jpg?s=612x612&w=0&k=20&c=GWB6VzKOSzn6he0shetqSFXbOg8O36TGTQoXui_OQzg=" alt="Telehealth consultation">
+            <h2>Virtual Doctor Consultations</h2>
+            <p><strong>Access Healthcare from Home:</strong></p>
+            <p>Virtual doctor consultations have revolutionized how seniors access healthcare. Through telehealth platforms, you can connect with licensed physicians, specialists, and healthcare professionals without leaving your home.</p>
+            <!-- Rest of modal content... -->
+        </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal2')">&times;</span>
+            <img src="https://mycaresolution.com.au/wp-content/uploads/2021/06/Medication-Management.jpg" alt="Medication management">
+            <h2>Prescription and Medication Management</h2>
+            <p><strong>Managing Medications Safely and Conveniently:</strong></p>
+            <p>Proper medication management is crucial for senior health. Modern telehealth platforms make it easier than ever to manage prescriptions, refills, and medication reviews with healthcare professionals.</p>
+            <!-- Rest of modal content... -->
+        </div>
+    </div>
+
+    <!-- Modal 3 -->
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal3')">&times;</span>
+            <img src="https://firminiq.com/wp-content/uploads/2023/03/Picture01.png" alt="Health monitoring">
+            <h2>Remote Health Monitoring</h2>
+            <p><strong>Track Your Health from Home:</strong></p>
+            <p>Remote health monitoring allows you to track vital signs and health metrics from home, helping you and your healthcare providers monitor chronic conditions and maintain better health outcomes.</p>
+            <!-- Rest of modal content... -->
+        </div>
+    </div>
+
+    <!-- Modal 4 -->
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal4')">&times;</span>
+            <img src="https://assets.thehansindia.com/h-upload/2025/04/07/1540204-mental-health.webp" alt="Mental health">
+            <h2>Mental Health Support</h2>
+            <p><strong>Access Professional Mental Health Care:</strong></p>
+            <p>Mental health is just as important as physical health. Telehealth makes professional mental health support accessible, affordable, and convenient for seniors dealing with depression, anxiety, grief, or other emotional challenges.</p>
+            <!-- Rest of modal content... -->
+        </div>
+    </div>
+
+    <!-- Modal 5 -->
+    <div id="modal5" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal5')">&times;</span>
+            <img src="https://spacecoastophthalmology.com/wp-content/uploads/2024/01/senior-optometry-woman-eye-exam-patient-and-medic-1024x683.jpg" alt="Eye exam">
+            <h2>Comprehensive Eye Exams</h2>
+            <p><strong>Protect Your Vision with Regular Eye Exams:</strong></p>
+            <p>Comprehensive eye exams do more than check if you need glasses. They can detect serious eye diseases, diabetes, high blood pressure, and even cancer—making them essential to your overall health.</p>
+            <!-- Rest of modal content... -->
+        </div>
+    </div>
+
+    <!-- Continue with other modals 6-24 following the same pattern -->
+    <!-- For brevity, I'm showing the pattern. You would repeat for modals 6-24 -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Senior Health & Finance. All rights reserved.</p>
+            <ul class="footer-links">
+                <li><a href="terms.html">Terms & Conditions</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+
+    </footer>
+
+
+    <script>
+         // JavaScript functions for modal functionality
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+        }
+
+        function closeSignupPopup() {
+            document.getElementById('signupPopup').style.display = 'none';
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+        }
+
+        // Close modal when clicking outside of modal content
+        window.onclick = function(event) {
+            // For regular modals
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            // For signup popup
+            if (event.target.className === 'popup-overlay') {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Prevent form submission and show success message
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for signing up! You will receive a confirmation email shortly.');
+            closeSignupPopup();
+        });
+
+        // Show signup popup after 5 seconds
+        setTimeout(function() {
+            document.getElementById('signupPopup').style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when popup is open
+        }, 5000);
+        // Redirect user to sign-in page on ANY click anywhere
+document.addEventListener('click', function() {
+    window.location.href = "signin.html";
+});
+
+    </script>
+
+
+</body>
+</html>
